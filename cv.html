@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CV — Ibrahim Herisha, Frontend Developer</title>
+  <meta name="description" content="Curriculum vitae of Ibrahim Herisha, frontend developer and Computer Science student at Benha University. Download the PDF.">
+  <link rel="canonical" href="https://ibrahimherisha.github.io/portfolio-website/cv.html">
+  <meta name="author" content="Ibrahim Herisha">
+  <meta name="theme-color" content="#08080a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved !== 'light' && saved !== 'dark') {
+        saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', saved);
+    })();
+  </script>
+
+  <style>
+    /* CV page: one column, print-first, built on the site tokens. */
+    body { background-color: var(--bg); }
+
+    .cv-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .cv-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      width: min(100% - (var(--gutter) * 2), var(--container));
+      margin-inline: auto;
+      min-height: 64px;
+    }
+
+    .cv-bar-actions { display: flex; align-items: center; gap: var(--s-2); }
+
+    .cv-bar .button-sm { min-height: 40px; padding-inline: var(--s-4); font-size: var(--fs-xs); }
+
+    .cv-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .cv-back:hover { color: var(--accent); }
+
+    .cv-wrap {
+      width: min(100% - (var(--gutter) * 2), 880px);
+      margin-inline: auto;
+      padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+    }
+
+    .cv-sheet {
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .cv-head { padding-bottom: var(--s-5); border-bottom: 2px solid var(--accent-line); }
+
+    .cv-name {
+      font-family: var(--f-display);
+      font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .cv-role {
+      margin-top: 0.5rem;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .cv-contact {
+      margin-top: var(--s-4);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .cv-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.55rem;
+    }
+
+    .cv-line .sep { color: var(--text-faint); }
+
+    .btn-short { display: none; }
+
+    @media (max-width: 640px) {
+      .cv-back-text { display: none; }
+      .cv-back { min-width: 44px; min-height: 44px; justify-content: center; }
+      .btn-long { display: none; }
+      .btn-short { display: inline; }
+      .cv-line .sep { display: none; }
+      .cv-line { gap: 0.1rem 0.8rem; }
+    }
+
+    .cv-contact a { color: var(--text-muted); border-bottom: 1px solid transparent; transition: color .3s ease, border-color .3s ease; }
+    .cv-contact a:hover { color: var(--accent); border-color: var(--accent-line); }
+    .cv-contact .sep { color: var(--text-faint); }
+
+    .cv-section { margin-top: clamp(1.5rem, 3vw, 2rem); }
+
+    .cv-h {
+      font-family: var(--f-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+
+    .cv-summary { color: var(--text); font-size: var(--fs-0); line-height: 1.7; }
+
+    .cv-list { display: grid; gap: 0.3rem; font-size: var(--fs-0); line-height: 1.6; }
+    .cv-list li { display: flex; gap: 0.55rem; color: var(--text); }
+    .cv-list li::before {
+      content: "";
+      flex: none;
+      width: 5px;
+      height: 5px;
+      margin-top: 0.62em;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cv-list strong { font-weight: 600; }
+    .cv-list span { color: var(--text-muted); }
+
+    .cv-entry + .cv-entry { margin-top: 0.9rem; }
+
+    .cv-entry-title {
+      font-family: var(--f-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .cv-entry-links {
+      margin-top: 0.1rem;
+      font-size: var(--fs-xs);
+      font-style: italic;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .cv-entry-links a { border-bottom: 1px solid var(--accent-line); }
+    .cv-entry-links a:hover { border-color: var(--accent); }
+
+    .cv-entry .cv-list { margin-top: 0.35rem; }
+
+    .cv-note { font-size: var(--fs-xs); color: var(--text-faint); margin-top: var(--s-5); }
+
+    .cv-foot {
+      margin-top: var(--s-5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2);
+    }
+
+    @media print {
+      @page { size: A4; margin: 13mm 14mm; }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 10pt;
+      }
+
+      .cv-bar, .cv-foot, .cv-note, .skip-link { display: none !important; }
+
+      .cv-wrap { width: 100%; padding: 0; }
+
+      .cv-sheet {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #fff;
+        color: #000;
+      }
+
+      .cv-name { font-size: 21pt; color: #111; }
+      .cv-role { font-size: 8.5pt; color: #8c4410; letter-spacing: 0.16em; }
+      .cv-contact { font-size: 8.5pt; color: #333; margin-top: 6pt; }
+      .cv-contact a { color: #333; }
+
+      .cv-head { padding-bottom: 8pt; border-bottom: 1.5pt solid #8c4410; }
+
+      .cv-section { margin-top: 10pt; }
+      .cv-h { font-size: 8pt; color: #8c4410; border-bottom: 0.6pt solid #ccc; margin-bottom: 5pt; padding-bottom: 3pt; }
+      .cv-summary { font-size: 9pt; line-height: 1.45; color: #111; }
+      .cv-list { font-size: 9pt; gap: 1.5pt; line-height: 1.4; }
+      .cv-list li { color: #111; }
+      .cv-list li::before { background: #8c4410; }
+      .cv-list span { color: #333; }
+      .cv-entry + .cv-entry { margin-top: 6pt; }
+      .cv-entry-title { font-size: 9.5pt; color: #111; }
+      .cv-entry-links { font-size: 8pt; color: #555; }
+      .cv-entry-links a { border: 0; }
+      .cv-entry .cv-list { margin-top: 2pt; }
+
+      a { text-decoration: none; color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#cv">Skip to the CV</a>
+
+  <header class="cv-bar">
+    <div class="cv-bar-inner">
+      <a class="cv-back" href="index.html" aria-label="Back to the portfolio">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+        <span class="cv-back-text">Back to portfolio</span>
+      </a>
+      <div class="cv-bar-actions">
+        <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch theme">
+          <svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+          <svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+        </button>
+        <a class="button button-primary button-sm" href="assets/Ibrahim-Herisha-CV.pdf" download="Ibrahim-Herisha-CV.pdf">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+          <span class="btn-long">Download PDF</span>
+          <span class="btn-short" aria-hidden="true">PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cv-wrap" id="cv">
+    <article class="cv-sheet">
+      <header class="cv-head">
+        <h1 class="cv-name">Ibrahim Herisha</h1>
+        <p class="cv-role">Frontend Developer</p>
+        <div class="cv-contact">
+          <p class="cv-line">
+            <span>Egypt</span><span class="sep" aria-hidden="true">|</span>
+            <a href="tel:+201556755342">+20 155 675 5342</a><span class="sep" aria-hidden="true">|</span>
+            <a href="mailto:imma.herisha@gmail.com">imma.herisha@gmail.com</a>
+          </p>
+          <p class="cv-line">
+            <a href="https://github.com/ibrahimherisha" target="_blank" rel="noopener noreferrer">github.com/ibrahimherisha</a><span class="sep" aria-hidden="true">|</span>
+            <a href="https://www.linkedin.com/in/ibrahim-herisha-542075229/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ibrahim-herisha-542075229</a><span class="sep" aria-hidden="true">|</span>
+            <a href="https://ibrahimherisha.github.io/portfolio-website/" target="_blank" rel="noopener noreferrer">ibrahimherisha.github.io/portfolio-website</a>
+          </p>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <h2 class="cv-h">Professional Summary</h2>
+        <p class="cv-summary">Frontend developer and Computer Science student at Benha University, working with semantic HTML, modern CSS and vanilla JavaScript. Completed a six-month Frontend Developer diploma at Route Academy and a three-month frontend training program with NTI and Creativa Benha, both certified. Builds responsive, accessible interfaces with Flexbox and CSS Grid, manages code in Git and GitHub, and works on page weight, layout shift and color contrast. Currently learning Node.js and backend development.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h">Skills</h2>
+        <ul class="cv-list">
+          <li><strong>Languages:</strong> <span>HTML5, CSS3, JavaScript (ES6+)</span></li>
+          <li><strong>Layout and Responsive Design:</strong> <span>Flexbox, CSS Grid, responsive and mobile-friendly layouts</span></li>
+          <li><strong>Libraries and Frameworks:</strong> <span>Bootstrap, React, TypeScript</span></li>
+          <li><strong>Tools:</strong> <span>Git, GitHub</span></li>
+          <li><strong>Accessibility:</strong> <span>WCAG color contrast, keyboard navigation, alt text</span></li>
+          <li><strong>Performance:</strong> <span>WebP images, page weight, layout shift (CLS)</span></li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h">Projects</h2>
+
+        <div class="cv-entry">
+          <h3 class="cv-entry-title">Magic Social: Social Media App (React, TypeScript)</h3>
+          <p class="cv-entry-links"><a href="https://github.com/ibrahimherisha/Social-App-Route-Assignment" target="_blank" rel="noopener noreferrer">github.com/ibrahimherisha/Social-App-Route-Assignment</a></p>
+          <ul class="cv-list">
+            <li>Built a six-route React 19 and TypeScript social app with auth guards, a feed, post details and bookmarks.</li>
+            <li>Wrote the Axios token layer with 401 sign-out, Zod-validated forms and TanStack Query mutations.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <h3 class="cv-entry-title">ContactHub: Smart Contact Manager (HTML, CSS, JavaScript)</h3>
+          <p class="cv-entry-links"><a href="https://github.com/ibrahimherisha/ContactHub-Smart-Contact-Manager" target="_blank" rel="noopener noreferrer">github.com/ibrahimherisha/ContactHub-Smart-Contact-Manager</a> &nbsp;|&nbsp; <a href="https://ibrahimherisha.github.io/ContactHub-Smart-Contact-Manager/" target="_blank" rel="noopener noreferrer">ibrahimherisha.github.io/ContactHub-Smart-Contact-Manager</a></p>
+          <ul class="cv-list">
+            <li>Built a vanilla JavaScript contact manager with add, edit, delete and localStorage persistence.</li>
+            <li>Added live search, favourite and emergency lists with counters, and regex validation that blocks duplicates.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <h3 class="cv-entry-title">Flavor Restaurant Website</h3>
+          <p class="cv-entry-links"><a href="https://github.com/ibrahimherisha/flavor-restaurant-website" target="_blank" rel="noopener noreferrer">github.com/ibrahimherisha/flavor-restaurant-website</a> &nbsp;|&nbsp; <a href="https://ibrahimherisha.github.io/flavor-restaurant-website/" target="_blank" rel="noopener noreferrer">ibrahimherisha.github.io/flavor-restaurant-website</a></p>
+          <ul class="cv-list">
+            <li>Developed a responsive multi-section restaurant site covering the menu, popular dishes, about section, testimonials and a reservation form.</li>
+            <li>Structured and styled the sections with HTML, CSS and Bootstrap, and added interactive behavior with vanilla JavaScript.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <h3 class="cv-entry-title">Personal Portfolio Website</h3>
+          <p class="cv-entry-links"><a href="https://github.com/ibrahimherisha/portfolio-website" target="_blank" rel="noopener noreferrer">github.com/ibrahimherisha/portfolio-website</a> &nbsp;|&nbsp; <a href="https://ibrahimherisha.github.io/portfolio-website/" target="_blank" rel="noopener noreferrer">ibrahimherisha.github.io/portfolio-website</a></p>
+          <ul class="cv-list">
+            <li>Built a six-section portfolio in HTML, CSS and vanilla JavaScript with a 1,240-line stylesheet.</li>
+            <li>Added 11 media queries, a dark and light theme saved in localStorage, and scroll-triggered reveals.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h">Education</h2>
+        <div class="cv-entry">
+          <h3 class="cv-entry-title">Benha University — Faculty of Computers and Information</h3>
+          <ul class="cv-list">
+            <li>Computer Science, currently studying.</li>
+            <li>Expected graduation: 2028</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h">Training and Certifications</h2>
+        <ul class="cv-list">
+          <li><strong>Route Academy</strong> <span>— Frontend Developer Diploma, 6 months, completed, certificate received.</span></li>
+          <li><strong>NTI with Creativa Benha</strong> <span>— Frontend Developer Training, about 3 months, completed, certificate received.</span></li>
+          <li><strong>Route Academy</strong> <span>— Node.js Backend Diploma, currently learning, in progress.</span></li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-h">Languages</h2>
+        <ul class="cv-list">
+          <li><strong>Arabic:</strong> <span>Native</span></li>
+          <li><strong>English:</strong> <span>B1 (Intermediate)</span></li>
+        </ul>
+      </section>
+
+      <div class="cv-foot">
+        <a class="button button-primary button-sm" href="assets/Ibrahim-Herisha-CV.pdf" download="Ibrahim-Herisha-CV.pdf">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+          <span>Download PDF</span>
+        </a>
+        <a class="button button-ghost button-sm" href="index.html">Back to portfolio</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
